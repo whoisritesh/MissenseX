@@ -1,0 +1,6 @@
+Condition,ROC_AUC,Delta_ROC_AUC,PR_AUC,Brier
+Full_Model (WT + Delta + BioChem),0.9111,0.0,0.8828,0.1206
+Drop_BioChem (WT + Delta only),0.898,-0.0131,0.8703,0.1287
+Drop_Delta_ESM2 (WT + BioChem only),0.8854,-0.0257,0.8558,0.1396
+Drop_WT_ESM2 (Delta + BioChem only),0.8322,-0.0789,0.8055,0.1829
+BioChem_Only (Zero all ESM-2),0.6913,-0.2198,0.5557,0.2984

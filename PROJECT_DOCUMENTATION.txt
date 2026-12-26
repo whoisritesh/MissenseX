@@ -1,0 +1,138 @@
+================================================================================
+EXPLAINABLE HYBRID DEEP LEARNING FOR HUMAN MISSENSE VARIANT PATHOGENICITY
+Complete Project Documentation, Architecture, Workflow & Results
+Author: Ritesh Kumar Padhan (whoisritesh | iamrp15@gmail.com)
+================================================================================
+
+1. WHAT IS THIS PROJECT?
+--------------------------------------------------------------------------------
+A leak-free, explainable hybrid deep learning pipeline for predicting the
+pathogenicity of human missense single-nucleotide variants (SNVs). It fuses
+long-range protein language model representations from ESM-2 3B
+(facebook/esm2_t36_3B_UR50D, 512-aa window) with 36 explicit physicochemical
+and DNA-level substitution features.
+
+It includes:
+- 5-fold zero-overlap gene-held-out cross-validation (GroupKFold)
+- Prospective 2026 temporal holdout validation (train <= 2025, test == 2026)
+- Explainable AI (XAI) via modality ablation and local Grad x Input attribution
+- On-demand CLI prediction for any human missense variant (predict_variant.py)
+- Batch held-out benchmark & showcase generator (run_pipeline.py)
+- Automated dark-glassmorphic HTML reports (html_reporter.py)
+- Interactive Streamlit dashboard (app/streamlit_app.py)
+
+
+2. PROBLEM STATEMENT & WHAT WE ARE SOLVING
+--------------------------------------------------------------------------------
+Human missense SNVs frequently appear as Variants of Uncertain Significance (VUS)
+in clinical genomics. Existing predictors often suffer from three core issues:
+1) Gene-level memorization (Type 2 circularity): Random train/test splits allow
+   the same gene in both sets, inflating performance. We enforce strict
+   gene-held-out splits (GroupKFold) and evaluate on mixed genes.
+2) Data leakage via meta-predictors and allele frequencies: We follow a pure
+   "Track A" benchmark—excluding meta-predictor scores (CADD, REVEL,
+   AlphaMissense) and population frequencies (gnomAD).
+3) Lack of interpretability and poor local calibration: We provide local
+   Grad x Input biochemical attributions, modality ablation, and Brier scores.
+
+
+3. SOFTWARE, FRAMEWORKS & TOOLS USED
+--------------------------------------------------------------------------------
+- Python 3.x (isolated virtual environment: .venv / micromamba)
+- PyTorch (CUDA GPU, bfloat16 inference for ESM-2 3B)
+- Hugging Face Transformers (facebook/esm2_t36_3B_UR50D)
+- scikit-learn (GroupKFold, StandardScaler, ROC-AUC, PR-AUC, MCC, Brier)
+- XGBoost, NumPy, Pandas, PyArrow (Parquet)
+- Streamlit (interactive results dashboard)
+- Pure HTML/CSS/SVG (self-contained dark-glassmorphic variant reports)
+- Datasets:
+  * ClinVar GRCh38 (variant_summary.txt.gz) -> 63,049 verified missense SNVs
+  * UniProt Reviewed Human Swiss-Prot (uniprot_human_reviewed.fasta.gz)
+
+
+4. STEP-BY-STEP WORKFLOW & KEY OUTPUTS
+--------------------------------------------------------------------------------
+Step A: Data Curation & UniProt Mapping
+- Filtered 9,370,836 raw ClinVar records to GRCh38 canonical SNVs (>= 2 stars,
+  no conflicts), yielding 410,828 SNVs -> 67,819 missense SNVs (7,509 genes).
+- Mapped against 20,211 reviewed human Swiss-Prot sequences with exact RefAA
+  verification -> 63,049 verified missense variants.
+
+Step B: Feature Engineering (36 Biochemical + DNA Features)
+- Kyte-Doolittle hydrophobicity, molecular weight, charge at pH 7.4,
+  Grantham volume/polarity/composition & Grantham distance, charge_flip,
+  Pro/Gly/Cys flags, transition/transversion (is_transition), and GC change.
+
+Step C: Protein Language Model Embeddings (ESM-2 3B)
+- Extracted last-hidden-state (2,560-d) mutation-site vectors for wild-type
+  (WT) and mutant (MT) sequences, storing [WT, MT - WT] (5,120-d) for both
+  41-aa and 512-aa context windows.
+
+Step D: Model Training & Validation (src/evaluation/phase8_512_cv_and_temporal.py)
+Command:
+  python src/evaluation/phase8_512_cv_and_temporal.py
+
+Actual Output:
+  Fold 1 | ROC-AUC: 0.9544 | PR-AUC: 0.9333 | MCC: 0.7701 | Brier: 0.0854 | Mixed ROC-AUC: 0.9542
+  Fold 2 | ROC-AUC: 0.9583 | PR-AUC: 0.9411 | MCC: 0.7842 | Brier: 0.0799 | Mixed ROC-AUC: 0.9555
+  Fold 3 | ROC-AUC: 0.9536 | PR-AUC: 0.9313 | MCC: 0.7631 | Brier: 0.0855 | Mixed ROC-AUC: 0.9563
+  Fold 4 | ROC-AUC: 0.9601 | PR-AUC: 0.9429 | MCC: 0.7891 | Brier: 0.0785 | Mixed ROC-AUC: 0.9622
+  Fold 5 | ROC-AUC: 0.9463 | PR-AUC: 0.9244 | MCC: 0.7500 | Brier: 0.0930 | Mixed ROC-AUC: 0.9439
+
+  5-Fold Mean ± Std (512-aa):
+    ROC_AUC        : 0.9545 ± 0.0053  (41-aa baseline: 0.9088 ± 0.0129)
+    PR_AUC         : 0.9346 ± 0.0075  (41-aa baseline: 0.8786 ± 0.0165)
+    MCC            : 0.7713 ± 0.0159  (41-aa baseline: 0.6443 ± 0.0285)
+    F1             : 0.8630 ± 0.0075  (41-aa baseline: 0.7886 ± 0.0135)
+    Brier          : 0.0845 ± 0.0057  (41-aa baseline: 0.1218 ± 0.0105)
+    Mixed_ROC_AUC  : 0.9544 ± 0.0066  (41-aa baseline: 0.9109 ± 0.0142)
+    Mixed_PR_AUC   : 0.9636 ± 0.0043  (41-aa baseline: 0.9310 ± 0.0084)
+
+  Temporal 2026 Holdout (512-aa):
+    ROC-AUC: 0.9562 | PR-AUC: 0.8967 | MCC: 0.7386 | Brier: 0.0857 | Mixed ROC-AUC: 0.9542
+
+Step E: Explainable AI (src/evaluation/phase9_512_xai_analysis.py)
+Command:
+  python src/evaluation/phase9_512_xai_analysis.py
+
+Modality Ablation (Fold 1 Held-Out Genes):
+  Full_Model (WT + Delta + BioChem)   | ROC-AUC: 0.9544 (+0.0000) | PR-AUC: 0.9333 | Brier: 0.0854
+  Drop_BioChem (WT + Delta only)      | ROC-AUC: 0.9484 (-0.0060) | PR-AUC: 0.9262 | Brier: 0.0913
+  Drop_Delta_ESM2 (WT + BioChem only) | ROC-AUC: 0.9404 (-0.0140) | PR-AUC: 0.9150 | Brier: 0.1037
+  Drop_WT_ESM2 (Delta + BioChem only) | ROC-AUC: 0.9000 (-0.0544) | PR-AUC: 0.8619 | Brier: 0.1415
+  BioChem_Only (Zero all ESM-2)       | ROC-AUC: 0.6893 (-0.2651) | PR-AUC: 0.5629 | Brier: 0.3566
+
+Top Biochemical Attributions (Mean |Grad x Input|):
+  ref_is_gc (0.0540), charge_abs_delta (0.0501), hydro_abs_delta (0.0495),
+  vol_abs_delta (0.0433), hydro_alt (0.0411), mw_abs_delta (0.0406),
+  pol_abs_delta (0.0361), is_transition (0.0312), to_proline (0.0260).
+
+Step F: Batch Held-Out Demo & Default HTML Reports (src/evaluation/run_pipeline.py)
+Command:
+  python src/evaluation/run_pipeline.py
+Outputs:
+  results/pipeline_predictions.csv
+  results/reports/*.html & results/reports/index.html
+
+Step G: On-Demand CLI Prediction (src/evaluation/predict_variant.py)
+Commands & Actual Outputs:
+  python src/evaluation/predict_variant.py --gene TP53 --pos 248 --ref R --alt W --ref-nt C --alt-nt T
+  -> Probability: 99.07% (High Pathogenicity Risk) | Grantham: 101.3
+  -> Saved: results/reports/CLI_TP53_p.R248W.html
+
+  python src/evaluation/predict_variant.py --gene BRCA1 --pos 61 --ref C --alt G --ref-nt T --alt-nt G
+  -> Probability: 99.17% (High Pathogenicity Risk) | Grantham: 158.2
+  -> Saved: results/reports/CLI_BRCA1_p.C61G.html
+
+  python src/evaluation/predict_variant.py --gene BRCA1 --pos 181 --ref C --alt G --ref-nt C --alt-nt T
+  -> Probability: 3.65% (Low Risk / Likely Benign) | Grantham: 158.2
+  -> Saved: results/reports/CLI_BRCA1_p.C181G.html
+
+Step H: Interactive Streamlit Dashboard (app/streamlit_app.py)
+Command:
+  streamlit run app/streamlit_app.py
+
+================================================================================
+DISCLAIMER: Research aid only. Computational predictions are NOT intended for
+clinical diagnosis.
+================================================================================

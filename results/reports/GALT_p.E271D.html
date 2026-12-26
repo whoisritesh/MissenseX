@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GALT : p.E271D — Variant Report</title>
+<style>
+  body {
+    background:#050507; color:#f4f4f5; font-family:Inter,system-ui,-apple-system,sans-serif;
+    margin:0; padding:2rem; line-height:1.5;
+  }
+  .card {
+    max-width:920px; margin:0 auto; background:rgba(24,24,27,0.82);
+    border:1px solid rgba(113,113,122,0.35); border-radius:16px; padding:2rem;
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
+  }
+  .header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; }
+  h1 { margin:0 0 0.25rem 0; font-size:1.6rem; }
+  .sub { color:#a1a1aa; font-size:0.92rem; }
+  .badge {
+    padding:0.45rem 0.9rem; border-radius:999px; font-weight:600; font-size:0.85rem;
+    background:#ef444422; color:#ef4444; border:1px solid #ef444466;
+  }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin:1.5rem 0; }
+  .metric {
+    background:#09090b; border:1px solid #27272a; border-radius:12px; padding:1rem;
+  }
+  .metric .lbl { color:#a1a1aa; font-size:0.8rem; margin-bottom:0.25rem; }
+  .metric .val { font-size:1.35rem; font-weight:700; color:#f4f4f5; }
+  .prob-bar { background:#27272a; height:14px; border-radius:999px; overflow:hidden; margin:0.5rem 0 1.5rem 0; }
+  .prob-fill { background:#ef4444; height:14px; width:83.7%; }
+  table { width:100%; border-collapse:collapse; margin-top:0.75rem; font-size:0.9rem; }
+  th, td { text-align:left; padding:0.65rem 0.75rem; border-bottom:1px solid #27272a; }
+  th { color:#a1a1aa; font-weight:600; }
+  code { background:#18181b; padding:0.15rem 0.35rem; border-radius:4px; color:#e4e4e7; }
+  .seq {
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#09090b;
+    border:1px solid #27272a; padding:0.85rem; border-radius:10px; overflow-x:auto;
+    letter-spacing:0.06em; font-size:0.88rem;
+  }
+  .mut { color:#ef4444; font-weight:700; text-decoration:underline; }
+  .footer { margin-top:2rem; padding-top:1rem; border-top:1px solid #27272a; color:#71717a; font-size:0.8rem; }
+  a { color:#e4e4e7; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div>
+      <h1>🧬 GALT : p.E271D</h1>
+      <div class="sub">chr9:34648887 (GRCh38) | Ref: G → Alt: C | Held-Out Fold 1 Gene</div>
+    </div>
+    <div class="badge">High Pathogenicity Risk</div>
+  </div>
+
+  <div class="grid">
+    <div class="metric"><div class="lbl">Pathogenicity Probability</div><div class="val" style="color:#ef4444;">83.72%</div></div>
+    <div class="metric"><div class="lbl">Category / Ground Truth</div><div class="val" style="font-size:1.05rem;">Known Pathogenic / LP</div></div>
+    <div class="metric"><div class="lbl">Evaluation Status</div><div class="val" style="font-size:1.05rem;">✅ Match</div></div>
+    <div class="metric"><div class="lbl">Grantham Distance</div><div class="val">44.6</div></div>
+  </div>
+
+  <div class="prob-bar"><div class="prob-fill"></div></div>
+
+  <h3>Local Protein Sequence Context (41-aa window, mutation highlighted)</h3>
+  <div class="seq">YQTLLLPRRHVRRLPELTPA<span class="mut">[E→D]</span>RDDLASIMKKLLTKYDNLFE</div>
+
+  <h3>Top Biochemical Feature Attributions (Local Grad × Input)</h3>
+  <table>
+    <thead><tr><th>Feature</th><th>Raw Value</th><th>Attribution</th><th>Relative Impact</th></tr></thead>
+    <tbody>
+        <tr>
+            <td><code>pol_alt</code></td>
+            <td>13.000</td>
+            <td style="color:#ef4444;font-weight:600;">+0.4064 (↑ Pathogenic)</td>
+            <td style="width:180px;">
+                <div style="background:#27272a;border-radius:6px;height:10px;overflow:hidden;">
+                    <div style="background:#ef4444;width:100%;height:10px;"></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><code>hydro_abs_delta</code></td>
+            <td>0.000</td>
+            <td style="color:#22c55e;font-weight:600;">-0.2681 (↓ Benign)</td>
+            <td style="width:180px;">
+                <div style="background:#27272a;border-radius:6px;height:10px;overflow:hidden;">
+                    <div style="background:#22c55e;width:65%;height:10px;"></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><code>mw_abs_delta</code></td>
+            <td>14.000</td>
+            <td style="color:#22c55e;font-weight:600;">-0.2599 (↓ Benign)</td>
+            <td style="width:180px;">
+                <div style="background:#27272a;border-radius:6px;height:10px;overflow:hidden;">
+                    <div style="background:#22c55e;width:63%;height:10px;"></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><code>is_transition</code></td>
+            <td>0.000</td>
+            <td style="color:#ef4444;font-weight:600;">+0.2177 (↑ Pathogenic)</td>
+            <td style="width:180px;">
+                <div style="background:#27272a;border-radius:6px;height:10px;overflow:hidden;">
+                    <div style="background:#ef4444;width:53%;height:10px;"></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><code>hydro_alt</code></td>
+            <td>-3.500</td>
+            <td style="color:#ef4444;font-weight:600;">+0.1571 (↑ Pathogenic)</td>
+            <td style="width:180px;">
+                <div style="background:#27272a;border-radius:6px;height:10px;overflow:hidden;">
+                    <div style="background:#ef4444;width:38%;height:10px;"></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><code>alt_is_gc</code></td>
+            <td>1.000</td>
+            <td style="color:#ef4444;font-weight:600;">+0.1509 (↑ Pathogenic)</td>
+            <td style="width:180px;">
+                <div style="background:#27272a;border-radius:6px;height:10px;overflow:hidden;">
+                    <div style="background:#ef4444;width:37%;height:10px;"></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><code>pol_abs_delta</code></td>
+            <td>0.700</td>
+            <td style="color:#22c55e;font-weight:600;">-0.1420 (↓ Benign)</td>
+            <td style="width:180px;">
+                <div style="background:#27272a;border-radius:6px;height:10px;overflow:hidden;">
+                    <div style="background:#22c55e;width:34%;height:10px;"></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><code>ref_is_gc</code></td>
+            <td>1.000</td>
+            <td style="color:#ef4444;font-weight:600;">+0.1318 (↑ Pathogenic)</td>
+            <td style="width:180px;">
+                <div style="background:#27272a;border-radius:6px;height:10px;overflow:hidden;">
+                    <div style="background:#ef4444;width:32%;height:10px;"></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><code>charge_abs_delta</code></td>
+            <td>0.000</td>
+            <td style="color:#22c55e;font-weight:600;">-0.0932 (↓ Benign)</td>
+            <td style="width:180px;">
+                <div style="background:#27272a;border-radius:6px;height:10px;overflow:hidden;">
+                    <div style="background:#22c55e;width:22%;height:10px;"></div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><code>vol_abs_delta</code></td>
+            <td>29.000</td>
+            <td style="color:#22c55e;font-weight:600;">-0.0770 (↓ Benign)</td>
+            <td style="width:180px;">
+                <div style="background:#27272a;border-radius:6px;height:10px;overflow:hidden;">
+                    <div style="background:#22c55e;width:18%;height:10px;"></div>
+                </div>
+            </td>
+        </tr></tbody>
+  </table>
+
+  <div class="footer">
+    <strong>Model:</strong> RegularizedHybridNet (ESM-2 3B 512-aa + 36 BioChem/DNA features, Fold 1 Gene-Held-Out checkpoint).<br>
+    <strong>Disclaimer:</strong> Computational predictions are research aids only and are NOT intended for clinical diagnosis.
+    &nbsp;|&nbsp; <a href="index.html">← Back to All Reports</a>
+  </div>
+</div>
+</body>
+</html>

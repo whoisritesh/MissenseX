@@ -1,0 +1,17 @@
+# Environments & Python cache
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Large data & model weights
+data/raw/
+data/processed/*.npy
+data/processed/*.parquet
+models/*.pt
+
+# Archives & temporary files
+*.zip
+*.tar.gz
+.DS_Store

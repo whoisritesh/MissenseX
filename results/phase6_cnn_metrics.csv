@@ -1,0 +1,2 @@
+Split,Model,ROC_AUC,PR_AUC,MCC,F1,Brier,MixedGenes_ROC_AUC,MixedGenes_PR_AUC
+GeneHeldOut_80_20,ProteinContextCNN,0.8494,0.7871,0.5059,0.7143,0.1713,0.8484,0.869
